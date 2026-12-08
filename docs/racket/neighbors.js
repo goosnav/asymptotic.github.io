@@ -1,0 +1,17 @@
+const crew=[
+ ['Pip','rabbit','#eeaa9d','#df806c','#c32f46','thump!'],
+ ['Moss','frog','#aac77b','#669867','#497fba','ribbit!'],
+ ['Odo','bear','#d7a46c','#af754a','#bd8d29','ba-dum!']
+];
+function doll([name,s,fur,shade,shirt]){
+ const ear=s==='rabbit'?'<ellipse cx="46" cy="36" rx="12" ry="28" transform="rotate(-10 46 36)"/><ellipse cx="78" cy="34" rx="11" ry="27" transform="rotate(10 78 34)"/>':s==='bear'?'<circle cx="35" cy="50" r="15"/><circle cx="85" cy="49" r="15"/>':'<circle cx="39" cy="52" r="16"/><circle cx="82" cy="52" r="16"/>';
+ const eyes=s==='frog'?[39,82,51]:[44,74,67], [x,y,h]=eyes;
+ return '<svg viewBox="0 0 120 156" aria-hidden="true"><defs><pattern id="cloth'+s+'" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="'+shirt+'"/><path d="M3 0v11M0 3h11" stroke="#fff0c7" opacity=".32" stroke-width="3"/></pattern></defs><g stroke="'+shade+'" stroke-width="1.5" fill="'+fur+'">'+ear+'<ellipse cx="42" cy="139" rx="11" ry="8"/><ellipse cx="76" cy="139" rx="11" ry="8"/><ellipse cx="31" cy="107" rx="9" ry="16" transform="rotate(32 31 107)"/><ellipse cx="89" cy="104" rx="9" ry="16" transform="rotate(-43 89 104)"/></g><path d="M43 90Q60 85 77 91L86 133Q62 142 33 133Z" fill="url(#cloth'+s+')" stroke="'+shade+'" stroke-width="2"/><path d="M37 130q25 8 45 0" fill="none" stroke="#fff0cb" stroke-dasharray="3 3"/><ellipse cx="60" cy="72" rx="44" ry="31" fill="'+fur+'" stroke="'+shade+'" stroke-width="2"/><ellipse cx="60" cy="72" rx="40" ry="27" fill="none" stroke="'+shade+'" stroke-dasharray="2.5 3" opacity=".75"/><g class="open" fill="#392e30"><ellipse cx="'+x+'" cy="'+h+'" rx="4" ry="5"/><ellipse cx="'+y+'" cy="'+h+'" rx="4" ry="5"/></g><path class="shut" d="M'+(x-5)+' '+h+'q5 5 10 0 M'+(y-5)+' '+h+'q5 5 10 0" fill="none" stroke="#392e30" stroke-width="2.5"/><g fill="#db7772" opacity=".7"><ellipse cx="33" cy="78" rx="6" ry="3"/><ellipse cx="86" cy="78" rx="6" ry="3"/></g><path d="M54 79q6 7 12-1" fill="none" stroke="#573b35" stroke-width="2.5" stroke-linecap="round"/><circle cx="59" cy="111" r="5" fill="#ffdc7c"/><path d="m57 110 4 2" stroke="#865838" stroke-width="1.6"/></svg>';
+}
+const tip=document.querySelector('#tip');
+function status(){const n=document.querySelectorAll('.pal.hushed').length;tip.textContent=n===3?'The whole block is quiet.':n?n+' of 3 neighbors quiet.':'Tap a neighbor for five seconds of quiet.'}
+for(const data of crew){const [name,s,,,,noise]=data,b=document.createElement('button');b.className='pal';b.setAttribute('aria-label','Quiet '+name+' the '+s+' for five seconds');b.innerHTML='<span class="sound">'+noise+'</span><span class="doll">'+doll(data)+'</span><b>'+name+'</b>';document.querySelector('#crew').append(b);let timer;
+ b.onclick=()=>{clearTimeout(timer);b.classList.add('hushed');b.querySelector('.sound').textContent='shhh…';status();timer=setTimeout(()=>{b.classList.remove('hushed');b.querySelector('.sound').textContent=noise;status()},5000)};
+}
+document.querySelector('#flower').onclick=e=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)e.currentTarget.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:850,easing:'ease-out'})};
+document.querySelector('#clay').onclick=e=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)e.currentTarget.animate([{transform:'rotate(-8deg) scale(1)'},{transform:'rotate(-13deg) scale(1.24,.68)'},{transform:'rotate(-4deg) scale(.91,1.13)'},{transform:'rotate(-8deg) scale(1)'}],{duration:560,easing:'steps(5,end)'})};
