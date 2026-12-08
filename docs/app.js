@@ -13,7 +13,7 @@ function render(){
   const li=element('li',''),article=element('article',''),a=element('a',r.action+' ↗'),b=element('button',''),on=saved.some(x=>x.url===r.url);
   a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';b.textContent=on?'Bookmarked':'Bookmark';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',b.textContent+' · '+r.title);
   b.onclick=()=>{saved=on?saved.filter(x=>x.url!==r.url):[...saved,r];store('saved',saved);render()};
-  article.append(element('small',r.topic+' / '+r.type),element('h3',r.title),element('p',r.description),element('small',r.org+' · '+(r.min?'Grades '+r.min+'–'+r.max:'Check grade eligibility')),element('p',''));article.lastChild.append(a,'　',b);li.append(article);return li
+  article.append(element('small',r.topic+' / '+r.type),element('h3',r.title),element('p',r.description),element('small',r.org+' · '+(r.min?'Grades '+r.min+'–'+r.max:'Check grade eligibility')),element('p',''));article.lastChild.append(a,b);li.append(article);return li
  }));
  if(!items.length)$('#status').textContent=$('#saved').checked?'No bookmarks yet. Bookmark an entry to keep it here.':'No entries match this profile. Try another strength or grade.';
 }
