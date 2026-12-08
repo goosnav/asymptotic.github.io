@@ -2,3 +2,4 @@
 
 /* Clay props sit above the woven backdrop. */
 .yard{background-color:#bfe0dc}.hill{background-color:#b9cd90}.front{background-color:#a3bc88}.doll svg{filter:drop-shadow(2px 5px 2px #4c55484d)}.doll{animation-timing-function:steps(5,end)}.pal:before{content:"";position:absolute;width:52%;height:8%;bottom:12%;border-radius:50%;background:#49644b36;filter:blur(3px)}#clay{position:absolute;left:2%;top:1%;width:clamp(46px,5.5vw,76px);padding:0;border:0;background:none;transform:rotate(-8deg);transform-origin:50% 90%;filter:drop-shadow(2px 4px 2px #65564550)}#clay svg{display:block;width:100%}#flower{filter:drop-shadow(2px 4px 2px #66594566)}#flower:active,#clay:active{scale:.92}
+@media(max-height:680px){body{padding:14px 24px}.intro{padding-top:8px;padding-bottom:4px}.intro p{margin:10px 0}h1{margin:8px 0}.strip{margin:4px 0}details{margin-top:8px}details p{line-height:1.3}.yard{min-height:300px}}
