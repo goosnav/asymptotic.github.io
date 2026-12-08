@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find competitions, fairs and research programs by subject and school grade.">
+<title>Fieldwork · Student opportunities</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><small>FIELDWORK &nbsp;/&nbsp; STUDENT FIELD GUIDE</small>
+<h1>Opportunity atlas</h1>
+<p>Find a math olympiad, a chess tournament, or a place to present your first research project.</p></header>
+<main><form id="profile"><fieldset><legend>Your strengths</legend>
+<label><input type="checkbox" value="Mathematics"> Mathematics</label>
+<label><input type="checkbox" value="Chess"> Chess</label>
+<label><input type="checkbox" value="Science"> Science</label>
+<label><input type="checkbox" value="Computing"> Computing</label>
+<label><input type="checkbox" value="Robotics"> Robotics</label>
+</fieldset><p><label>School grade <select id="grade"><option value="">All grades</option></select></label>
+<button type="submit">Find matches</button></p></form>
+<details><summary>Weekly email digest</summary><p>This pilot supports one adult recipient per installation. The site owner can enable a weekly email of newly found links using the <a href="setup.html">setup instructions</a>. No payment or signup is required to browse.</p></details>
+<section><h2>Opportunities</h2>
+<label><input type="checkbox" id="saved"> Show bookmarks only</label>
+<p id="status" role="status"></p><ol id="list"></ol></section>
+<noscript>Enable JavaScript to filter the index, or visit the <a href="https://maa.org/amcreg/">AMC entry guide</a> and <a href="https://www.usamts.org/register/">USAMTS registration</a>.</noscript></main><script type="module" src="app.js"></script></body></html>
